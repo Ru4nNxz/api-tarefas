@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("apiTarefas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+638e4a4e25dead74ef39b7353ccaf7bf5f6c44dc")]
 [assembly: System.Reflection.AssemblyProductAttribute("apiTarefas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("apiTarefas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
