@@ -1,0 +1,11 @@
+@apiTarefas_HostAddress = http://localhost:5084
+
+GET {{apiTarefas_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{apiTarefas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
