@@ -1,23 +1,24 @@
 using Tasks.DTOs;
 using Tasks.Models;
+using Tasks.Services;
 
 namespace Tasks.Endpoints
 {
     public static class TarefaEndpoint
     {
-        public static void Map(WebApplication app, List<Tarefas> tarefas)
+        public static void Map(WebApplication app)
         {
             int idIncrement = 1;
 
-            app.MapGet("/tarefas", () =>
+            app.MapGet("/tarefas", (TarefaService service) =>
             {
-                return tarefas;
+                return service.ListarTarefas();
             });
 
 
-            app.MapGet("/tarefas/{id}", (int id) =>
+            app.MapGet("/tarefas/{id}", (int id, TarefaService service) =>
             {
-            Tarefas? tarefa = tarefas.Find(x => x.IdTarefa == id);
+            Tarefas? tarefa = service.BuscarEndPoint(id);
                 if(tarefa != null)
                 {
                     return Results.Ok(tarefa);
@@ -27,7 +28,7 @@ namespace Tasks.Endpoints
             });
 
 
-            app.MapPost("/tarefas", (CriarTarefaDTO dados) =>
+            app.MapPost("/tarefas", (CriarTarefaDTO dados, TarefaService service) =>
             {
 
                 if (string.IsNullOrWhiteSpace(dados.NomeTarefa) || string.IsNullOrWhiteSpace(dados.Status))
@@ -41,20 +42,16 @@ namespace Tasks.Endpoints
                 {
                     return Results.BadRequest("dados invalidos");
                 }
+
+                Tarefas newtarefa = service.CriarTarefas(dados);
+
                     
 
-
-                Tarefas novaTarefa = new Tarefas(idIncrement, dados.NomeTarefa, dados.Status);
-
-
-                tarefas.Add(novaTarefa);
-                    
-
-                return Results.Created($"/tarefas/{novaTarefa.IdTarefa}", novaTarefa);
+                return Results.Created($"/tarefas/{newtarefa.IdTarefa}", newtarefa);
 
             });
 
-            app.MapPut("/tarefas/{id}", (int id, AtualizarTarefaDTO dadosAtualizados) =>
+            app.MapPut("/tarefas/{id}", (int id, AtualizarTarefaDTO dadosAtualizados, TarefaService service) =>
             {
 
                 if (string.IsNullOrWhiteSpace(dadosAtualizados.NomeTarefa) ||
@@ -70,12 +67,10 @@ namespace Tasks.Endpoints
                     return Results.BadRequest("Status invalido");
                 }
 
-                Tarefas? tarefasEncontrada = tarefas.Find(x => x.IdTarefa == id);
+                Tarefas? tarefasEncontrada = service.Atualizartarefas(id, dadosAtualizados);
 
                 if(tarefasEncontrada != null)
                 {
-                    tarefasEncontrada.NomeTarefa = dadosAtualizados.NomeTarefa;
-                    tarefasEncontrada.Status = dadosAtualizados.Status;
 
                     return  Results.Ok(tarefasEncontrada);
                     
@@ -86,13 +81,13 @@ namespace Tasks.Endpoints
             });
 
 
-            app.MapDelete("/tarefas/{id}", (int id) =>
+            app.MapDelete("/tarefas/{id}", (int id, TarefaService service) =>
             {
-                Tarefas? encontrado = tarefas.Find(x => x.IdTarefa == id);
 
-                if(encontrado != null)
+                bool excluido = service.ExcluirTarefas(id);
+
+                if(excluido)
                 {
-                    tarefas.Remove(encontrado);
                     return Results.NoContent();
                 }
 
