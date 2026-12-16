@@ -8,7 +8,6 @@ namespace Tasks.Endpoints
     {
         public static void Map(WebApplication app)
         {
-            int idIncrement = 1;
 
             app.MapGet("/tarefas", (TarefaService service) =>
             {
