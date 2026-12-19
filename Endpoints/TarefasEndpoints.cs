@@ -17,7 +17,7 @@ namespace Tasks.Endpoints
 
             app.MapGet("/tarefas/{id}", (int id, TarefaService service) =>
             {
-            Tarefas? tarefa = service.BuscarEndPoint(id);
+            Tarefas? tarefa = service.BuscarTarefaPorId(id);
                 if(tarefa != null)
                 {
                     return Results.Ok(tarefa);

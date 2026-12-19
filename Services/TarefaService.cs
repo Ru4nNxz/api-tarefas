@@ -23,7 +23,7 @@ namespace Tasks.Services
         }
 
 
-        public Tarefas? BuscarEndPoint(int id)
+        public Tarefas? BuscarTarefaPorId(int id)
         {
             return tarefas.Find(x => x.IdTarefa == id);
         }
@@ -44,7 +44,7 @@ namespace Tasks.Services
 
         public Tarefas? Atualizartarefas(int id, AtualizarTarefaDTO dados)
         {
-            Tarefas? task = BuscarEndPoint(id);
+            Tarefas? task = BuscarTarefaPorId(id);
 
             if(task == null)
             {
@@ -60,7 +60,7 @@ namespace Tasks.Services
 
         public bool ExcluirTarefas(int id)
         {
-            Tarefas? task = BuscarEndPoint(id);
+            Tarefas? task = BuscarTarefaPorId(id);
 
             if(task != null)
             {
