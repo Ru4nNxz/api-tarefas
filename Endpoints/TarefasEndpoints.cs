@@ -23,7 +23,10 @@ namespace Tasks.Endpoints
                     return Results.Ok(tarefa);
                 }
 
-                return Results.NotFound("tarefa inexistente");
+                return Results.NotFound(new
+                {
+                    mensagem = "Tarefa não encontrada."
+                });
             });
 
 
@@ -37,7 +40,10 @@ namespace Tasks.Endpoints
                 }
                 catch (ArgumentException ex)
                 {
-                    return Results.BadRequest(ex.Message);
+                    return Results.BadRequest(new
+                    {
+                        mensagem = ex.Message
+                    });
                 }
 
             });
@@ -55,12 +61,18 @@ namespace Tasks.Endpoints
                     
                     }
 
-                    return Results.NotFound("Tarefa inexistente.");
+                    return Results.NotFound(new
+                    {
+                        mensagem = "Tarefa não encontrada."
+                    });
 
                 }
                 catch (ArgumentException ex)
                 {
-                    return Results.BadRequest(ex.Message);
+                    return Results.BadRequest(new
+                    {
+                        mensagem = ex.Message
+                    });
                 }
 
 
@@ -77,7 +89,10 @@ namespace Tasks.Endpoints
                     return Results.NoContent();
                 }
 
-                return Results.NotFound("Tarefa inexistente");
+                return Results.NotFound(new
+                {
+                    mensagem = "Tarefa não encontrada."
+                });
             });
 
         }
