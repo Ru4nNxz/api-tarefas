@@ -17,9 +17,9 @@ namespace Tasks.Services
             tarefas = lista;
         }
 
-        public List<Tarefas> ListarTarefas()
+        public IReadOnlyList<Tarefas> ListarTarefas()
         {
-            return tarefas;
+            return tarefas.AsReadOnly();
         }
 
 
@@ -42,7 +42,7 @@ namespace Tasks.Services
 
         }
 
-        public Tarefas? Atualizartarefas(int id, AtualizarTarefaDTO dados)
+        public Tarefas? Atualizartarefa(int id, AtualizarTarefaDTO dados)
         {
             Tarefas? task = BuscarTarefaPorId(id);
 
@@ -51,8 +51,7 @@ namespace Tasks.Services
                 return null;
             }
 
-            task.NomeTarefa = dados.NomeTarefa;
-            task.Status = dados.Status;
+            task.Atualizar(dados.NomeTarefa, dados.Status);
 
             return task;
         }

@@ -29,53 +29,40 @@ namespace Tasks.Endpoints
 
             app.MapPost("/tarefas", (CriarTarefaDTO dados, TarefaService service) =>
             {
-
-                if (string.IsNullOrWhiteSpace(dados.NomeTarefa) || string.IsNullOrWhiteSpace(dados.Status))
+                try
                 {
-                    return Results.BadRequest();
-                }
+                    Tarefas novatarefa = service.CriarTarefas(dados);
 
-                if(!dados.Status.Equals("Pendente", StringComparison.OrdinalIgnoreCase) &&
-                !dados.Status.Equals("Em andamento", StringComparison.OrdinalIgnoreCase) &&
-                !dados.Status.Equals("Concluída", StringComparison.OrdinalIgnoreCase))
+                     return Results.Created($"/tarefas/{novatarefa.IdTarefa}", novatarefa);
+                }
+                catch (ArgumentException ex)
                 {
-                    return Results.BadRequest("dados invalidos");
+                    return Results.BadRequest(ex.Message);
                 }
-
-                Tarefas newtarefa = service.CriarTarefas(dados);
-
-                    
-
-                return Results.Created($"/tarefas/{newtarefa.IdTarefa}", newtarefa);
 
             });
 
             app.MapPut("/tarefas/{id}", (int id, AtualizarTarefaDTO dadosAtualizados, TarefaService service) =>
             {
-
-                if (string.IsNullOrWhiteSpace(dadosAtualizados.NomeTarefa) ||
-                string.IsNullOrWhiteSpace(dadosAtualizados.Status))
+                try
                 {
-                    return Results.BadRequest("Nome e status obrigatorios");
-                }
+                    Tarefas? tarefasEncontrada = service.Atualizartarefa(id, dadosAtualizados);
 
-                if(!dadosAtualizados.Status.Equals("Pendente", StringComparison.OrdinalIgnoreCase) &&
-                !dadosAtualizados.Status.Equals("Em andamento", StringComparison.OrdinalIgnoreCase) &&
-                !dadosAtualizados.Status.Equals("Concluída", StringComparison.OrdinalIgnoreCase))
-                {
-                    return Results.BadRequest("Status invalido");
-                }
+                    if(tarefasEncontrada != null)
+                    {
 
-                Tarefas? tarefasEncontrada = service.Atualizartarefas(id, dadosAtualizados);
-
-                if(tarefasEncontrada != null)
-                {
-
-                    return  Results.Ok(tarefasEncontrada);
+                      return  Results.Ok(tarefasEncontrada);
                     
+                    }
+
+                    return Results.NotFound("Tarefa inexistente.");
+
+                }
+                catch (ArgumentException ex)
+                {
+                    return Results.BadRequest(ex.Message);
                 }
 
-                return Results.NotFound("Tarefa inexistente");
 
             });
 
